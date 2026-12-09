@@ -312,3 +312,20 @@ export function computeResponsiveCameraZ(
 
   return Math.max(zForHeight, zForWidth);
 }
+
+export interface StageCameraYParams {
+  cameraZ: number;
+  centerZ: number;
+  fovDeg: number;
+  standbyProgress?: number;
+}
+
+export function computeStageCameraY(params: StageCameraYParams): number {
+  const { cameraZ, centerZ, fovDeg, standbyProgress = 0 } = params;
+  const standbyClamped = clamp(standbyProgress, 0, 1);
+  const tanHalfFov = Math.tan((fovDeg * Math.PI) / 360);
+  const frustumHeight = 2 * Math.max(1, cameraZ - centerZ) * tanHalfFov;
+  const upwardShiftFraction =
+    0.055 * (1 - standbyClamped) + 0.032 * standbyClamped;
+  return -(frustumHeight * upwardShiftFraction);
+}
