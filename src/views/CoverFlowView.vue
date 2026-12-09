@@ -31,17 +31,27 @@
       :fullscreen-supported="isFullscreenSupported"
       :dimmed="coverFlowSettings.autoDimHud && hudDimmed && !isInspecting"
       :standby="standby.isStandby.value"
+      :album="activeAlbum"
+      :caption-hidden="isInspecting || !scene.webglAvailable.value"
+      :playing-track-title="
+        coverFlowSettings.standbyShowPlayingTrack
+          ? (store.activePlayer?.current_media?.title ?? null)
+          : null
+      "
+      :is-playing="store.activePlayer?.playback_state === PlaybackState.PLAYING"
       @back="navigateBack"
       @open-settings="navigateSettings"
       @select-sort="onSelectSort"
       @toggle-favorites="onToggleFavorites"
       @toggle-follow-playback="onToggleFollowPlayback"
       @toggle-fullscreen="onToggleFullscreen"
+      @play-album="(album) => library.playAlbum(album)"
+      @inspect-album="openInspect"
       @update:search-query="(val) => (library.searchQuery.value = val)"
       @update:interaction-open="(open) => (hudInteractionOpen = open)"
     />
 
-    <div class="relative flex-1">
+    <div class="relative min-h-0 flex-1">
       <CoverFlowCanvas
         :webgl-available="scene.webglAvailable.value"
         :context-lost="scene.contextLost.value"
@@ -74,20 +84,6 @@
         </button>
       </div>
     </div>
-
-    <CoverFlowAlbumCaption
-      :album="activeAlbum"
-      :hidden="isInspecting || !scene.webglAvailable.value"
-      :standby="standby.isStandby.value"
-      :playing-track-title="
-        coverFlowSettings.standbyShowPlayingTrack
-          ? (store.activePlayer?.current_media?.title ?? null)
-          : null
-      "
-      :is-playing="store.activePlayer?.playback_state === PlaybackState.PLAYING"
-      @play="(album) => library.playAlbum(album)"
-      @inspect="openInspect"
-    />
 
     <CoverFlowTrackPanel
       :open="isInspecting"
@@ -132,7 +128,6 @@ import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import { useFullscreen, usePreferredReducedMotion } from "@vueuse/core";
 import { toast } from "vue-sonner";
-import CoverFlowAlbumCaption from "@/components/coverflow/CoverFlowAlbumCaption.vue";
 import CoverFlowCanvas from "@/components/coverflow/CoverFlowCanvas.vue";
 import CoverFlowHudTop from "@/components/coverflow/CoverFlowHudTop.vue";
 import CoverFlowNowPlayingPill from "@/components/coverflow/CoverFlowNowPlayingPill.vue";

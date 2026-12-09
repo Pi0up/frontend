@@ -265,3 +265,39 @@ export function computeInspectCameraFraming(
   const cameraX = subjectCenterX - targetNdcX * halfFrustumW;
   return { cameraX, cameraZ };
 }
+
+export interface ResponsiveCameraZParams {
+  aspect: number;
+  fovDeg: number;
+  centerZ: number;
+  centerScale: number;
+  coverSize: number;
+  standbyProgress?: number;
+}
+
+export function computeResponsiveCameraZ(
+  params: ResponsiveCameraZParams,
+): number {
+  const {
+    aspect,
+    fovDeg,
+    centerZ,
+    centerScale,
+    coverSize,
+    standbyProgress = 0,
+  } = params;
+  const safeAspect = Math.max(0.35, aspect);
+  const standbyClamped = clamp(standbyProgress, 0, 1);
+  const tanHalfFov = Math.tan((fovDeg * Math.PI) / 360);
+  const heroHeight = coverSize * (centerScale + standbyClamped * 0.06);
+
+  const targetHeightFraction = 0.58 + standbyClamped * 0.04;
+  const zForHeight =
+    centerZ + heroHeight / (2 * tanHalfFov * targetHeightFraction);
+
+  const maxWidthFraction = 0.72;
+  const zForWidth =
+    centerZ + heroHeight / (2 * tanHalfFov * safeAspect * maxWidthFraction);
+
+  return Math.max(zForHeight, zForWidth);
+}
