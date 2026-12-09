@@ -326,6 +326,36 @@ export function computeStageCameraY(params: StageCameraYParams): number {
   const tanHalfFov = Math.tan((fovDeg * Math.PI) / 360);
   const frustumHeight = 2 * Math.max(1, cameraZ - centerZ) * tanHalfFov;
   const upwardShiftFraction =
-    0.055 * (1 - standbyClamped) + 0.032 * standbyClamped;
+    0.055 * (1 - standbyClamped) + 0.072 * standbyClamped;
   return -(frustumHeight * upwardShiftFraction);
+}
+
+/**
+ * Returns the vertical fraction of the WebGL stage below the bottom edge of the centered
+ * hero cover (`0..0.5`), matching `computeResponsiveCameraZ` and `computeStageCameraY`.
+ */
+export function computeHeroBottomGapFraction(
+  params: ResponsiveCameraZParams,
+): number {
+  const {
+    centerZ,
+    centerScale,
+    coverSize,
+    fovDeg,
+    standbyProgress = 0,
+  } = params;
+  const standbyClamped = clamp(standbyProgress, 0, 1);
+  const cameraZ = computeResponsiveCameraZ(params);
+  const cameraY = computeStageCameraY({
+    cameraZ,
+    centerZ,
+    fovDeg,
+    standbyProgress: standbyClamped,
+  });
+  const heroHalfHeight =
+    (coverSize / 2) * (centerScale + standbyClamped * 0.06);
+  const halfFrustumHeight =
+    Math.max(0.1, cameraZ - centerZ) * Math.tan((fovDeg * Math.PI) / 360);
+  const ndcBottom = (-heroHalfHeight - cameraY) / halfFrustumHeight;
+  return clamp((ndcBottom + 1) / 2, 0, 0.5);
 }
