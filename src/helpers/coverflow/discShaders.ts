@@ -237,7 +237,7 @@ export const DISC_REFLECTION_FRAGMENT_SHADER = `
     float lightEnergy = max(disc.r, max(disc.g, disc.b));
     float shadowlessMask = smoothstep(0.015, 0.12, lightEnergy);
     float alpha = disc.a * sleeveOccMask * fade * uOpacity * shadowlessMask;
-    if (alpha <= 0.003) discard;
+    // Keep depth writes across dark disc areas so reflections behind never bleed through.
     gl_FragColor = vec4(disc.rgb * 0.72, alpha);
   }
 `;
