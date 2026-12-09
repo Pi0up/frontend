@@ -119,7 +119,6 @@ export default defineConfig({
                   if (id.includes("butterchurn-presets"))
                     return "butterchurn-presets";
                   if (id.includes("butterchurn")) return "butterchurn";
-                  if (id.includes("three")) return "three";
                 }
                 return null;
               },
