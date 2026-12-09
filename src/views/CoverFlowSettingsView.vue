@@ -143,8 +143,19 @@
           </div>
 
           <div class="divide-y divide-white/8">
+            <CoverFlowSwitchRow
+              v-model="discEnabled"
+              :label="t('coverflow.settings.visuals.show_disc')"
+              :description="t('coverflow.settings.visuals.show_disc_desc')"
+            />
+
             <div
-              class="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+              :class="
+                cn(
+                  'flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between',
+                  !discEnabled && 'pointer-events-none opacity-45',
+                )
+              "
             >
               <div>
                 <p class="text-sm font-medium text-zinc-100">
@@ -161,6 +172,7 @@
                   v-for="option in discModeOptions"
                   :key="option.value"
                   type="button"
+                  :disabled="!discEnabled"
                   :class="
                     cn(
                       'rounded-full px-3.5 py-1.5 text-xs font-medium transition',
@@ -180,8 +192,7 @@
               :class="
                 cn(
                   'flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between',
-                  coverFlowSettings.discMode === 'off' &&
-                    'pointer-events-none opacity-45',
+                  !discEnabled && 'pointer-events-none opacity-45',
                 )
               "
             >
@@ -200,7 +211,7 @@
                   v-for="option in discSpinStyleOptions"
                   :key="option.value"
                   type="button"
-                  :disabled="coverFlowSettings.discMode === 'off'"
+                  :disabled="!discEnabled"
                   :class="
                     cn(
                       'rounded-full px-3.5 py-1.5 text-xs font-medium transition',
@@ -220,7 +231,7 @@
               v-model="coverFlowSettings.useDiscArt"
               :label="t('coverflow.settings.visuals.use_discart')"
               :description="t('coverflow.settings.visuals.use_discart_desc')"
-              :disabled="coverFlowSettings.discMode === 'off'"
+              :disabled="!discEnabled"
             />
 
             <div
@@ -434,12 +445,21 @@ const shouldManageFrameless =
   !authManager.isDashboardViewer?.() && route.query.frameless === undefined;
 const framelessBefore = store.frameless;
 
+const discEnabled = computed<boolean>({
+  get: () => coverFlowSettings.showDisc && coverFlowSettings.discMode !== "off",
+  set: (enabled) => {
+    coverFlowSettings.showDisc = enabled;
+    if (enabled && coverFlowSettings.discMode === "off") {
+      coverFlowSettings.discMode = "auto";
+    }
+  },
+});
+
 const discModeOptions = computed<Array<{ value: DiscMode; label: string }>>(
   () => [
     { value: "auto", label: t("coverflow.settings.visuals.disc_mode_auto") },
     { value: "vinyl", label: t("coverflow.settings.visuals.disc_mode_vinyl") },
     { value: "cd", label: t("coverflow.settings.visuals.disc_mode_cd") },
-    { value: "off", label: t("coverflow.settings.visuals.disc_mode_off") },
   ],
 );
 

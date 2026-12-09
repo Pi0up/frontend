@@ -14,6 +14,7 @@ export interface CoverFlowSettings {
   standbyAmbientOpacity: number; // 0..100
 
   // 3D Stage & Visuals
+  showDisc: boolean;
   discMode: DiscMode;
   discSpinStyle: DiscSpinStyle;
   useDiscArt: boolean;
@@ -34,6 +35,7 @@ export interface CoverFlowSettings {
 
 /** Server-level defaults returned by the `cover_flow/config` plugin API command. */
 export interface CoverFlowServerConfig {
+  show_disc?: boolean;
   disc_mode?: string;
   disc_spin_style?: string;
   use_discart?: boolean;
@@ -51,8 +53,9 @@ export const DEFAULT_COVERFLOW_SETTINGS: CoverFlowSettings = {
   standbyRecessionStrength: 100,
   standbyAmbientOpacity: 40,
 
+  showDisc: true,
   discMode: "auto",
-  discSpinStyle: "calm",
+  discSpinStyle: "realistic",
   useDiscArt: true,
   reflectionIntensity: 20,
   ambientGlowEnabled: true,
@@ -107,6 +110,7 @@ export function resolveServerDefaultSettings(
   }
   return sanitizeCoverFlowSettings(
     {
+      showDisc: serverConfig.show_disc,
       discMode: serverConfig.disc_mode,
       discSpinStyle: serverConfig.disc_spin_style,
       useDiscArt: serverConfig.use_discart,
@@ -142,6 +146,8 @@ export function sanitizeCoverFlowSettings(
     return typeof val === "boolean" ? val : fallback;
   };
 
+  const legacyDiscOff = raw.showDisc === undefined && raw.discMode === "off";
+
   return {
     standbyEnabled: bool("standbyEnabled", base.standbyEnabled),
     standbyDelaySeconds: num(
@@ -168,6 +174,7 @@ export function sanitizeCoverFlowSettings(
       base.standbyAmbientOpacity,
     ),
 
+    showDisc: legacyDiscOff ? false : bool("showDisc", base.showDisc),
     discMode: isDiscMode(raw.discMode) ? raw.discMode : base.discMode,
     discSpinStyle: isDiscSpinStyle(raw.discSpinStyle)
       ? raw.discSpinStyle

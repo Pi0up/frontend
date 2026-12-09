@@ -623,7 +623,7 @@ export function useCoverFlowScene(options: CoverFlowSceneOptions) {
       ? options.tracksCache?.value[ownerAlbum.uri]
       : undefined;
     const resolvedDiscType = resolveDiscType({
-      discMode: coverFlowSettings.discMode,
+      discMode: coverFlowSettings.showDisc ? coverFlowSettings.discMode : "off",
       album: ownerAlbum,
       currentTrack,
       albumTracks: ownerTracks,
