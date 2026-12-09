@@ -40,7 +40,7 @@
     "mass": "Music Assistant",
     "new_playlist_name": "Entrez un nom pour la nouvelle playlist",
     "no_content": "Aucun élément trouvé.",
-    "no_content_filter": "Aucun élément trouvé pour les critères de recherche\/filtre actuels.",
+    "no_content_filter": "Aucun élément trouvé pour les critères de recherche/filtre actuels.",
     "no_player": "Aucun lecteur sélectionné",
     "off": "Éteint",
     "on": "Activé",
@@ -192,7 +192,7 @@
                     "high_pass": "Passe-haut",
                     "notch": "Coupe-bande"
                 },
-                "import_apo": "Importer un préréglage APO\/REW",
+                "import_apo": "Importer un préréglage APO/REW",
                 "export_apo": "Exporter le préréglage APO",
                 "preamp": "Préamplification",
                 "add_band_channel": "Ajouter une bande ({channel} uniquement)",
@@ -227,7 +227,7 @@
                 "convolution": "Convolution",
                 "safety_limiter": "Limiteur de sécurité",
                 "compressor": "Compresseur",
-                "high_low_pass": "Passe-haut\/passe-bas"
+                "high_low_pass": "Passe-haut/passe-bas"
             },
             "channels": {
                 "ALL": "Tous",
@@ -444,12 +444,12 @@
         "remote_access_disabled_success": "L'accès à distance a été désactivé",
         "remote_access_signaling_server_description": "Serveur de signalisation dans le cloud, hébergé par la Fondation Open Home.",
         "remote_access_protocol_basic": "WebRTC avec serveurs STUN publics (peut ne pas fonctionner avec des configurations réseau complexes).",
-        "remote_access_protocol_optimized": "WebRTC avec serveurs STUN\/TURN optimisés de Home Assistant Link (fonctionne avec toutes les configurations réseau).",
+        "remote_access_protocol_optimized": "WebRTC avec serveurs STUN/TURN optimisés de Home Assistant Link (fonctionne avec toutes les configurations réseau).",
         "remote_access_encryption_description": "Le chiffrement de bout en bout utilisant DTLS-SRTP garantit la confidentialité et la sécurité de vos données.",
         "view_players": "Voir les lecteurs",
         "players_total": "{count} lecteur au total | {count} lecteurs au total",
         "api_docs": "Documentation de l'API",
-        "provider_codeowners": "Ce fournisseur est fourni\/maintenu par",
+        "provider_codeowners": "Ce fournisseur est fourni/maintenu par",
         "provider_credits": "Rendu possible par",
         "category": {
             "web_player": "Lecteur Web",
@@ -476,7 +476,7 @@
         "fix_now": "Corriger maintenant",
         "web_player_enabled": {
             "label": "Activer le lecteur Web intégré (Sendspin)",
-            "description": "Autoriser la lecture sur cet appareil\/navigateur à l'aide du lecteur Web Sendspin intégré."
+            "description": "Autoriser la lecture sur cet appareil/navigateur à l'aide du lecteur Web Sendspin intégré."
         },
         "enable_browser_controls": {
             "label": "Activer les commandes multimédias du navigateur",
@@ -620,7 +620,7 @@
             "report_to_maintainer": "{0} est maintenu par un membre de la communauté ; il lui est donc adressé et non à l’équipe de Music Assistant."
         },
         "options": "Options",
-        "server_clock_offset": "Décalage d'horloge (serveur \/ cet appareil)",
+        "server_clock_offset": "Décalage d'horloge (serveur / cet appareil)",
         "action_completed": "Action terminée",
         "hass_controls": {
             "add_hass_entity": "Ajouter une entité Home Assistant...",
@@ -823,7 +823,7 @@
                 "share_name": "Nom du partage",
                 "share_name_hint": "Le nom du dossier partagé, par exemple music",
                 "export_path": "Chemin d'export",
-                "export_path_hint": "Le dossier partagé par le serveur, par exemple \/volume1\/music",
+                "export_path_hint": "Le dossier partagé par le serveur, par exemple /volume1/music",
                 "username": "Nom d'utilisateur",
                 "password": "Mot de passe",
                 "credentials_hint": "Laissez les deux champs vides pour vous connecter en invité.",
@@ -836,7 +836,7 @@
             "folder_dialog": {
                 "description": "Rendez un dossier de ce serveur disponible pour vos sources musicales.",
                 "path": "Chemin du dossier",
-                "path_hint": "Le chemin complet du dossier, par exemple \/home\/moi\/Musique"
+                "path_hint": "Le chemin complet du dossier, par exemple /home/moi/Musique"
             },
             "use_as_source": "Utiliser comme source musicale",
             "title": "Stockage"
@@ -1346,18 +1346,18 @@
     "tooltip": {
         "album_artist_filter": "Basculer le filtre d'album-artiste",
         "explicit": "Explicite",
-        "filter_library": "Basculer le filtre dans la bibliothèque\/favori",
-        "library": "Basculer en bibliothèque\/favori",
+        "filter_library": "Basculer le filtre dans la bibliothèque/favori",
+        "library": "Basculer en bibliothèque/favori",
         "refresh": "Actualiser la liste des éléments",
         "refresh_new_content": "Nouveau contenu est disponible, cliquez pour actualiser la liste",
-        "search": "Afficher\/masquer le champ de recherche",
+        "search": "Afficher/masquer le champ de recherche",
         "select_items": "Sélectionnez plusieurs éléments",
         "sort_options": "Options de tri",
         "toggle_view_mode": "Basculer le mode d'affichage",
         "filter_favorites": "Afficher uniquement les favoris",
-        "favorite": "Marquer\/retirer comme favori",
+        "favorite": "Marquer/retirer comme favori",
         "open_provider_link": "Ouvrir cet élément sur le site web du fournisseur",
-        "collapse_expand": "Réduire\/développer cette liste",
+        "collapse_expand": "Réduire/développer cette liste",
         "back": "Précédent",
         "search_filter_active": "Les résultats de la recherche sont filtrés",
         "play_sample": "Jouer un extrait",
@@ -1378,10 +1378,10 @@
         "genre_content_type": "Type de média",
         "previous_page": "Page précédente",
         "next_page": "Page suivante",
-        "toggle_players": "Afficher\/masquer les lecteurs",
-        "toggle_top_picks": "Afficher\/masquer les meilleures suggestions",
-        "toggle_row": "Afficher\/masquer la ligne",
-        "toggle_power": "Allumer\/éteindre",
+        "toggle_players": "Afficher/masquer les lecteurs",
+        "toggle_top_picks": "Afficher/masquer les meilleures suggestions",
+        "toggle_row": "Afficher/masquer la ligne",
+        "toggle_power": "Allumer/éteindre",
         "open_options": "Ouvrir les options",
         "more_options": "Plus d'options",
         "close_fullscreen": "Fermer le plein écran",
@@ -1389,11 +1389,11 @@
         "exit_fullscreen": "Quitter le plein écran",
         "decrease_offset": "Diminuer le décalage",
         "increase_offset": "Augmenter le décalage",
-        "toggle_queue": "Afficher\/masquer la file d'attente",
+        "toggle_queue": "Afficher/masquer la file d'attente",
         "select_player": "Choisir un lecteur",
         "party_settings": "Paramètres de la soirée",
         "group_members": "Membres du groupe",
-        "toggle_subplayers": "Afficher\/masquer les sous-lecteurs",
+        "toggle_subplayers": "Afficher/masquer les sous-lecteurs",
         "restore_genre": "Rétablir le genre",
         "remove_rule": "Retirer la règle",
         "revoke_session": "Révoquer la session",
@@ -1410,7 +1410,7 @@
         "volume_down": "Baisser le volume",
         "volume_up": "Monter le volume",
         "show_full_path": "Afficher le chemin complet",
-        "show_menu": "Afficher\/masquer le menu",
+        "show_menu": "Afficher/masquer le menu",
         "show_context_menu": "Afficher le menu contextuel",
         "scroll_left": "Défiler vers la gauche",
         "scroll_right": "Défiler vers la droite",
@@ -1530,7 +1530,7 @@
             "sample_rate": "{0} kHz",
             "bit_depth": "{0} bits",
             "channel_count": "{0} canaux",
-            "bit_rate": "{0} kbit\/s",
+            "bit_rate": "{0} kbit/s",
             "pcm": "PCM",
             "float_pcm_32": "PCM flottant 32 bits",
             "float_pcm_64": "PCM flottant 64 bits",
@@ -1812,7 +1812,7 @@
         "local_server": "Serveur local",
         "remote_server": "Distant",
         "server_address": "Adresse du serveur",
-        "server_address_placeholder": "http:\/\/192.168.1.100:8095",
+        "server_address_placeholder": "http://192.168.1.100:8095",
         "remote_id": "ID distant",
         "remote_id_placeholder": "ex. MA-X7K9-P2M4",
         "remote_id_hint": "Vous trouverez cette option dans les paramètres de votre serveur, sous « Accès à distance ».",
@@ -2046,7 +2046,7 @@
             "share_invitation": "Partager l'invitation",
             "share_named_title": "Rejoindre {0}",
             "share_title": "Rejoindre la soirée Music Assistant",
-            "skip_votes": "Passer {0}\/{1}"
+            "skip_votes": "Passer {0}/{1}"
         },
         "music_quiz": {
             "title": "Music Quiz",
@@ -2760,7 +2760,7 @@
         "on_demand": "À la demande",
         "automatic_schedule": "Planification automatique",
         "system": "Système",
-        "no_value": "n\/d",
+        "no_value": "n/d",
         "loading_log": "Chargement du journal...",
         "no_log_output": "Aucune sortie de journal disponible.",
         "open": "Ouvrir les tâches en arrière-plan",
@@ -3103,16 +3103,16 @@
     "visualizer": {
         "title": "MilkDrop",
         "preset_random": "Préréglage au hasard",
-        "toggle": "Activer\/désactiver le visualiseur MilkDrop",
+        "toggle": "Activer/désactiver le visualiseur MilkDrop",
         "preset_random_favorites": "Au hasard parmi les favoris",
         "toggle_favorite": "Ajouter ce préréglage aux favoris",
         "provider_missing": "Le plugin MilkDrop Visualizer n'est pas disponible. Vérifiez-le dans Paramètres › Plugins pour utiliser le visualiseur.",
         "section_general": "Apparence",
         "section_presets": "Préréglages",
         "quality": "Qualité du rendu",
-        "quality_description": "Les niveaux supérieurs donnent des visuels plus nets mais sollicitent davantage le GPU\/CPU. Utilisez « Basse » sur les tablettes et les téléviseurs.",
+        "quality_description": "Les niveaux supérieurs donnent des visuels plus nets mais sollicitent davantage le GPU/CPU. Utilisez « Basse » sur les tablettes et les téléviseurs.",
         "quality_options": {
-            "low": "Basse (tablettes \/ téléviseurs)",
+            "low": "Basse (tablettes / téléviseurs)",
             "medium": "Moyenne",
             "high": "Haute",
             "native": "Native"
@@ -3191,12 +3191,12 @@
     },
     "data_table": {
         "view": "Affichage",
-        "toggle_columns": "Afficher\/masquer des colonnes",
+        "toggle_columns": "Afficher/masquer des colonnes",
         "hide": "Masquer"
     },
     "sidebar": {
         "title": "Barre latérale",
-        "toggle": "Afficher\/masquer la barre latérale",
+        "toggle": "Afficher/masquer la barre latérale",
         "expand": "Développer la barre latérale",
         "collapse": "Réduire la barre latérale"
     },
@@ -3894,5 +3894,162 @@
         "hide_confirm": "Cacher",
         "hide_success": "{0} est caché du menu",
         "hide_failed": "Impossible de se cacher {0} du menu"
+    },
+    "coverflow": {
+        "title": "Cover Flow",
+        "back_to_albums": "Retour aux albums",
+        "search_placeholder": "Filtrer par album ou artiste...",
+        "search_toggle": "Rechercher un album",
+        "clear_search": "Effacer la recherche",
+        "favorites_only": "Favoris uniquement",
+        "follow_playback": "Suivre la lecture",
+        "follow_playback_on": "Suivi automatique de la lecture activé",
+        "follow_playback_off": "Suivi automatique de la lecture désactivé",
+        "fullscreen_enter": "Passer en plein écran",
+        "fullscreen_exit": "Quitter le plein écran",
+        "fullscreen_failed": "Le mode plein écran n'est pas disponible dans ce contexte",
+        "sort": {
+            "label": "Trier les albums",
+            "artist_name": "Artiste",
+            "sort_name": "Titre",
+            "year": "Année",
+            "timestamp_added": "Récents",
+            "random": "Aléatoire"
+        },
+        "actions": {
+            "play_album": "Lire l'album",
+            "play_now": "Lire",
+            "play_next": "Lire ensuite",
+            "add_to_queue": "File d'attente",
+            "shuffle_album": "Aléatoire",
+            "inspect_album": "Voir les pistes",
+            "close_panel": "Fermer la tracklist"
+        },
+        "panel": {
+            "tracks_loading": "Chargement des pistes...",
+            "tracks_empty": "Aucune piste disponible pour cet album.",
+            "track_count": "{count} pistes",
+            "disc_label": "Disque {disc}"
+        },
+        "player": {
+            "no_player": "Aucun lecteur actif",
+            "select_player": "Choisir un lecteur",
+            "play_pause": "Lecture / Pause",
+            "next_track": "Piste suivante",
+            "volume": "Volume",
+            "mute": "Couper le son",
+            "idle": "Prêt à lire",
+            "switched": "Lecteur actif : {name}",
+            "progress_label": "Avancement de la piste en lecture"
+        },
+        "toasts": {
+            "playing_album": "Lecture de « {name} »",
+            "playing_track": "Lecture de « {name} »",
+            "queued_album": "« {name} » ajouté à la file d'attente",
+            "play_next_album": "« {name} » sera lu ensuite",
+            "play_failed": "Échec de la lecture : {error}",
+            "load_albums_failed": "Impossible de charger les albums : {error}",
+            "load_tracks_failed": "Impossible de charger les pistes : {error}",
+            "player_error": "Commande lecteur impossible : {error}",
+            "connected": "Connecté à Music Assistant",
+            "connection_failed": "Connexion à Music Assistant impossible : {error}"
+        },
+        "fallback": {
+            "webgl_unavailable_title": "WebGL indisponible",
+            "webgl_unavailable_description": "Votre navigateur ou appareil n'a pas pu initialiser le contexte 3D WebGL requis pour Cover Flow.",
+            "context_lost": "Le contexte WebGL a été interrompu. Tentative de restauration...",
+            "return_to_albums": "Revenir à la vue Albums standard"
+        },
+        "empty": {
+            "no_results": "Aucun album ne correspond aux filtres actuels.",
+            "reset_filters": "Réinitialiser les filtres"
+        },
+        "scrubber": {
+            "aria_label": "Parcourir les albums"
+        },
+        "open_cover_flow": "Ouvrir Cover Flow",
+        "album_count": "{count} albums",
+        "settings": {
+            "title": "Paramètres Cover Flow",
+            "subtitle": "Personnaliser la scène 3D, la veille ambiante et les contrôles",
+            "back_to_flow": "Retour au Flow",
+            "reset_defaults": "Réinitialiser",
+            "sections": {
+                "standby": {
+                    "title": "Veille ambiante",
+                    "subtitle": "Mode cinéma épuré après inactivité"
+                },
+                "visuals": {
+                    "title": "Scène 3D & Visuels",
+                    "subtitle": "Perspective WebGL, lumière, flou optique et reflets au sol"
+                },
+                "interface": {
+                    "title": "Interface & Contrôles",
+                    "subtitle": "Visibilité du HUD, tri par défaut et langue d'affichage"
+                }
+            },
+            "standby": {
+                "enabled": "Activer le mode veille",
+                "enabled_desc": "Épure doucement l'interface après inactivité pour mettre en avant la pochette",
+                "delay": "Délai avant veille",
+                "delay_desc": "Secondes d'inactivité avant passage en veille (ou touche S à tout moment)",
+                "follow_playback": "Suivre la lecture en cours",
+                "follow_playback_desc": "Recadre automatiquement sur l'album en cours de lecture",
+                "show_track": "Afficher le titre en lecture",
+                "show_track_desc": "Affiche le morceau en cours au-dessus du titre de l'album en veille",
+                "recession": "Éloignement des pochettes latérales",
+                "recession_desc": "Amplitude de l'écartement et du recul des pochettes voisines en veille",
+                "ambient_level": "Lumière d'ambiance en veille",
+                "ambient_level_desc": "Intensité réduite du halo lumineux pendant le mode veille"
+            },
+            "visuals": {
+                "disc_mode": "Disque en lecture",
+                "disc_mode_desc": "Détecte automatiquement Vinyle ou CD via les métadonnées de l'album, ou force un support fixe",
+                "disc_mode_auto": "Auto",
+                "disc_mode_vinyl": "Vinyle",
+                "disc_mode_cd": "CD",
+                "disc_mode_off": "Désactivé",
+                "disc_spin_style": "Rotation du disque",
+                "disc_spin_style_desc": "Vitesse d'ambiance douce, ou rotation réaliste 33⅓ tr/min avec reflets organiques et flou cinétique en mode CD",
+                "disc_spin_calm": "Douce",
+                "disc_spin_realistic": "Réaliste",
+                "use_discart": "Utiliser l'image DISCART",
+                "use_discart_desc": "Applique l'image DISCART de Music Assistant sur le CD ou le macaron central du vinyle si disponible",
+                "density": "Espacement des pochettes",
+                "density_desc": "Densité horizontale entre les pochettes d'albums voisines",
+                "density_compact": "Compact",
+                "density_balanced": "Équilibré",
+                "density_spacious": "Aéré",
+                "tilt": "Angle d'inclinaison 3D",
+                "tilt_desc": "Inclinaison en perspective des pochettes latérales",
+                "reflection": "Intensité des reflets au sol",
+                "reflection_desc": "Force du reflet miroir WebGL sous chaque pochette",
+                "ambient_glow": "Lumière d'ambiance dynamique",
+                "ambient_glow_desc": "Teinte l'arrière-plan cinéma d'après la couleur dominante de la pochette",
+                "ambient_intensity": "Intensité de la lumière d'ambiance",
+                "ambient_intensity_desc": "Intensité globale du halo de fond et du reflet sur les tranches",
+                "side_blur": "Flou optique latéral",
+                "side_blur_desc": "Intensité du flou GPU appliqué aux pochettes en arrière-plan",
+                "side_dim": "Assombrissement latéral",
+                "side_dim_desc": "Baisse de luminosité appliquée aux pochettes voisines opaques"
+            },
+            "interface": {
+                "auto_dim_hud": "Atténuer automatiquement le HUD",
+                "auto_dim_hud_desc": "Estompe légèrement la barre supérieure après quelques secondes",
+                "show_scrubber": "Afficher la barre de défilement",
+                "show_scrubber_desc": "Affiche le scrubber rapide avec repère dynamique A–Z / année",
+                "show_now_playing": "Afficher la pilule lecture",
+                "show_now_playing_desc": "Affiche la barre flottante lecteur, transport et volume",
+                "default_sort": "Tri par défaut",
+                "default_sort_desc": "Ordre initial des albums à l'ouverture de Cover Flow",
+                "language": "Langue",
+                "language_desc": "Langue de l'interface ou détection automatique du navigateur",
+                "language_auto": "Auto"
+            },
+            "toasts": {
+                "reset_done": "Paramètres réinitialisés par défaut",
+                "demo_enabled": "Bibliothèque démo activée"
+            }
+        }
     }
 }

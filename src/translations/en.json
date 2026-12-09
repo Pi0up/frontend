@@ -78,7 +78,7 @@
     "new_playlist_name": "Enter a name for the new playlist",
     "next_episode": "Next episode",
     "no_content": "No items found.",
-    "no_content_filter": "No items found for the current filter\/search conditions.",
+    "no_content_filter": "No items found for the current filter/search conditions.",
     "no_content_filter_hint": "Try a different search or change the filters.",
     "library_empty": {
         "title": "Nothing here yet",
@@ -353,7 +353,7 @@
                     "high_pass": "High Pass",
                     "notch": "Notch"
                 },
-                "import_apo": "Import APO\/REW Preset",
+                "import_apo": "Import APO/REW Preset",
                 "export_apo": "Export APO Preset",
                 "preamp": "Preamp",
                 "add_band_channel": "Add Band ({channel} only)",
@@ -388,7 +388,7 @@
                 "convolution": "Convolution",
                 "safety_limiter": "Safety Limiter",
                 "compressor": "Compressor",
-                "high_low_pass": "High\/Low-pass"
+                "high_low_pass": "High/Low-pass"
             },
             "channels": {
                 "ALL": "All",
@@ -557,7 +557,7 @@
             "players": "Home Assistant players",
             "players_description": "Play on the media players of Home Assistant",
             "players_add": "Add",
-      "players_choose": "Choose",
+            "players_choose": "Choose",
             "ai": "AI from Home Assistant",
             "ai_description": "AI tasks and voices from Home Assistant",
             "ai_none": "None",
@@ -566,7 +566,7 @@
             "remote_access_description": "Home Assistant Link makes remote access work in any network",
             "remote_access_ha_cloud": "Home Assistant Link",
             "remote_access_without_ha_cloud": "Without Home Assistant Link",
-      "remote_access_details": "Remote ID and QR code"
+            "remote_access_details": "Remote ID and QR code"
         },
         "ai": {
             "title": "AI",
@@ -684,12 +684,12 @@
         "remote_access_disabled_success": "Remote Access has been disabled",
         "remote_access_signaling_server_description": "Signaling server in the cloud, hosted by the Open Home Foundation.",
         "remote_access_protocol_basic": "WebRTC with public STUN servers (may not work in complex network setups).",
-        "remote_access_protocol_optimized": "WebRTC with optimized STUN\/TURN servers from Home Assistant Link (works in all network setups).",
+        "remote_access_protocol_optimized": "WebRTC with optimized STUN/TURN servers from Home Assistant Link (works in all network setups).",
         "remote_access_encryption_description": "End-to-end encryption using DTLS-SRTP ensures your data remains private and secure.",
         "view_players": "View players",
         "players_total": "{count} total player | {count} total players",
         "api_docs": "API Documentation",
-        "provider_codeowners": "Contributed\/maintained by",
+        "provider_codeowners": "Contributed/maintained by",
         "provider_credits": "Made possible by",
         "provider_community": "Community",
         "provider_community_maintained": "Community maintained",
@@ -720,7 +720,7 @@
         "fix_now": "Fix now",
         "web_player_enabled": {
             "label": "Enable built-in (Sendspin) Web Player",
-            "description": "Allow playback to this device\/browser using the built-in Sendspin web player."
+            "description": "Allow playback to this device/browser using the built-in Sendspin web player."
         },
         "enable_browser_controls": {
             "label": "Browser media controls",
@@ -954,14 +954,14 @@
             "nobody": "Nobody can use this source",
             "shared_playback": "Playback by others",
             "shared_playback_options": {
-              "never": "Only the owner",
-              "without_own": "Users without an account of their own",
-              "when_busy": "Also when their own account is busy"
+                "never": "Only the owner",
+                "without_own": "Users without an account of their own",
+                "when_busy": "Also when their own account is busy"
             },
             "shared_playback_hints": {
-              "never": "Others can browse this account but never play from it.",
-              "without_own": "Plays for users who have no account of this service, nor one shared with them by name.",
-              "when_busy": "Also plays for users whose own account is busy or unavailable."
+                "never": "Others can browse this account but never play from it.",
+                "without_own": "Plays for users who have no account of this service, nor one shared with them by name.",
+                "when_busy": "Also plays for users whose own account is busy or unavailable."
             }
         },
         "player_providers_description": "Configure player support for your audio output devices",
@@ -1453,24 +1453,24 @@
         "album_artist_filter": "Toggle album-artist filter",
         "exit_select_items": "Exit multi-select",
         "explicit": "Explicit",
-        "filter_library": "Toggle in-library\/favorite filter",
-        "library": "Toggle in-library\/favorite",
+        "filter_library": "Toggle in-library/favorite filter",
+        "library": "Toggle in-library/favorite",
         "refresh": "Refresh the items listing",
         "refresh_new_content": "New content is available, click to refresh the listing",
-        "search": "Show\/hide search input",
+        "search": "Show/hide search input",
         "select_items": "Select multiple items",
         "sort_options": "Sort options",
-        "toggle_view_mode": "Toggle view mode list\/thumbs",
+        "toggle_view_mode": "Toggle view mode list/thumbs",
         "view_mode": "View mode",
         "view_mode_current": "Current view: {0}. Change view mode",
         "view_mode_switch": "Current view: {0}. Switch to {1}",
         "filter_favorites": "Only show favorites",
-        "favorite": "Mark\/unmark as a favorite",
+        "favorite": "Mark/unmark as a favorite",
         "open_provider_link": "Open this item on the music source's website",
         "open_documentation": "Open the {provider} documentation",
-        "collapse_expand": "Collapse\/expand this listing",
+        "collapse_expand": "Collapse/expand this listing",
         "back": "Back",
-        "show_menu": "Show\/hide menu",
+        "show_menu": "Show/hide menu",
         "show_context_menu": "Show context menu",
         "show_full_path": "Show the full path",
         "search_filter_active": "Search is currently filtering results",
@@ -1988,7 +1988,7 @@
         "local_server": "Local Server",
         "remote_server": "Remote",
         "server_address": "Server Address",
-        "server_address_placeholder": "http:\/\/192.168.1.100:8095",
+        "server_address_placeholder": "http://192.168.1.100:8095",
         "remote_id": "Remote ID",
         "remote_id_placeholder": "e.g., MA-X7K9-P2M4",
         "remote_id_hint": "Find this in your server settings under \"Remote Access\"",
@@ -3028,7 +3028,7 @@
         "on_demand": "On demand",
         "automatic_schedule": "Automatic schedule",
         "system": "System",
-        "no_value": "n\/a",
+        "no_value": "n/a",
         "loading_log": "Loading log...",
         "no_log_output": "No log output available.",
         "open": "Open background tasks",
@@ -3641,7 +3641,7 @@
     "audiobooks_in_collection": "Audiobooks in this collection",
     "collection_no_audiobooks": "This collection does not hold any audiobooks.",
     "error_generic": "Something went wrong. Please try again.",
-    "artist_no_library_audiobooks": "You don't have any audiobooks in your library for this author\/narrator.",
+    "artist_no_library_audiobooks": "You don't have any audiobooks in your library for this author/narrator.",
     "artist_all_audiobooks": "All audiobooks",
     "lights": "Lights",
     "audio_inputs": "Audio inputs",
@@ -3672,9 +3672,9 @@
         "section_general": "Appearance",
         "section_presets": "Presets",
         "quality": "Render quality",
-        "quality_description": "Higher tiers render sharper visuals at more GPU\/CPU cost. Use low on tablets and TVs.",
+        "quality_description": "Higher tiers render sharper visuals at more GPU/CPU cost. Use low on tablets and TVs.",
         "quality_options": {
-            "low": "Low (tablets \/ TVs)",
+            "low": "Low (tablets / TVs)",
             "medium": "Medium",
             "high": "High",
             "native": "Native"
@@ -3980,5 +3980,162 @@
     "web_player_name": "{owner}'s {device} ({client})",
     "play_on_this_device": "Play on this device",
     "play_announcement_explanation_this_device": "Speak a message out loud on this device.",
-    "play_announcement_sent_this_device": "Announcement sent to this device"
+    "play_announcement_sent_this_device": "Announcement sent to this device",
+    "coverflow": {
+        "title": "Cover Flow",
+        "back_to_albums": "Back to Albums",
+        "search_placeholder": "Filter albums or artists...",
+        "search_toggle": "Search albums",
+        "clear_search": "Clear search",
+        "favorites_only": "Favorites only",
+        "follow_playback": "Follow playback",
+        "follow_playback_on": "Auto-follow playback enabled",
+        "follow_playback_off": "Auto-follow playback disabled",
+        "fullscreen_enter": "Enter fullscreen",
+        "fullscreen_exit": "Exit fullscreen",
+        "fullscreen_failed": "Fullscreen is not available in this context",
+        "sort": {
+            "label": "Sort albums",
+            "artist_name": "Artist",
+            "sort_name": "Title",
+            "year": "Year",
+            "timestamp_added": "Recently added",
+            "random": "Shuffle"
+        },
+        "actions": {
+            "play_album": "Play album",
+            "play_now": "Play",
+            "play_next": "Play next",
+            "add_to_queue": "Add to queue",
+            "shuffle_album": "Shuffle",
+            "inspect_album": "Show tracks",
+            "close_panel": "Close tracklist"
+        },
+        "panel": {
+            "tracks_loading": "Loading tracks...",
+            "tracks_empty": "No tracks available for this album.",
+            "track_count": "{count} tracks",
+            "disc_label": "Disc {disc}"
+        },
+        "player": {
+            "no_player": "No active player",
+            "select_player": "Select player",
+            "play_pause": "Play or pause",
+            "next_track": "Next track",
+            "volume": "Volume",
+            "mute": "Toggle mute",
+            "idle": "Ready to play",
+            "switched": "Active player switched to {name}",
+            "progress_label": "Track playback progress"
+        },
+        "toasts": {
+            "playing_album": "Playing \"{name}\"",
+            "playing_track": "Playing \"{name}\"",
+            "queued_album": "Added \"{name}\" to queue",
+            "play_next_album": "\"{name}\" will play next",
+            "play_failed": "Playback command failed: {error}",
+            "load_albums_failed": "Failed to load albums: {error}",
+            "load_tracks_failed": "Failed to load tracks: {error}",
+            "player_error": "Player command failed: {error}",
+            "connected": "Connected to Music Assistant",
+            "connection_failed": "Could not connect to Music Assistant: {error}"
+        },
+        "fallback": {
+            "webgl_unavailable_title": "WebGL is not available",
+            "webgl_unavailable_description": "Your browser or device could not initialize the 3D WebGL context required for Cover Flow.",
+            "context_lost": "WebGL rendering context was interrupted. Attempting to restore...",
+            "return_to_albums": "Return to standard Albums view"
+        },
+        "empty": {
+            "no_results": "No albums match your current filter.",
+            "reset_filters": "Reset filters"
+        },
+        "scrubber": {
+            "aria_label": "Scroll through albums"
+        },
+        "open_cover_flow": "Open Cover Flow",
+        "album_count": "{count} albums",
+        "settings": {
+            "title": "Cover Flow Settings",
+            "subtitle": "Personalize the 3D stage, standby ambiance, and controls",
+            "back_to_flow": "Back to Flow",
+            "reset_defaults": "Reset defaults",
+            "sections": {
+                "standby": {
+                    "title": "Ambient Standby",
+                    "subtitle": "Cinema mode after inactivity"
+                },
+                "visuals": {
+                    "title": "3D Stage & Visuals",
+                    "subtitle": "WebGL perspective, lighting, blur, and floor reflections"
+                },
+                "interface": {
+                    "title": "Interface & Controls",
+                    "subtitle": "HUD visibility, default sorting, and display language"
+                }
+            },
+            "standby": {
+                "enabled": "Enable Ambient Standby",
+                "enabled_desc": "Smoothly hide controls after inactivity to spotlight the active cover",
+                "delay": "Idle delay",
+                "delay_desc": "Seconds of inactivity before entering standby mode (or press S anytime)",
+                "follow_playback": "Follow active playback",
+                "follow_playback_desc": "Automatically focus the currently playing album when idle",
+                "show_track": "Show currently playing track",
+                "show_track_desc": "Display the active track title above the album name in standby",
+                "recession": "Side cover recession",
+                "recession_desc": "How far neighboring covers spread and recede into depth during standby",
+                "ambient_level": "Standby ambient glow",
+                "ambient_level_desc": "Lowered backdrop glow intensity while in ambient standby"
+            },
+            "visuals": {
+                "disc_mode": "Playing disc",
+                "disc_mode_desc": "Auto-detect Vinyl vs CD from album metadata, or force a fixed disc format",
+                "disc_mode_auto": "Auto",
+                "disc_mode_vinyl": "Vinyl",
+                "disc_mode_cd": "CD",
+                "disc_mode_off": "Off",
+                "disc_spin_style": "Disc rotation",
+                "disc_spin_style_desc": "Calm ambient speed, or realistic 33⅓ RPM vinyl sheen and high-speed motion-blurred CD spin",
+                "disc_spin_calm": "Calm",
+                "disc_spin_realistic": "Realistic",
+                "use_discart": "Use Music Assistant disc art",
+                "use_discart_desc": "Apply database DISCART imagery to the CD surface or Vinyl center label when available",
+                "density": "Cover spacing",
+                "density_desc": "Horizontal spacing between neighboring album sleeves",
+                "density_compact": "Compact",
+                "density_balanced": "Balanced",
+                "density_spacious": "Spacious",
+                "tilt": "Side cover angle",
+                "tilt_desc": "3D perspective tilt angle for flanking album sleeves",
+                "reflection": "Floor reflection intensity",
+                "reflection_desc": "Strength of the WebGL mirror reflection beneath each album cover",
+                "ambient_glow": "Dynamic ambient glow",
+                "ambient_glow_desc": "Tint the cinema backdrop from the dominant color of the active cover",
+                "ambient_intensity": "Ambient glow intensity",
+                "ambient_intensity_desc": "Overall intensity of the backdrop glow and rim highlight",
+                "side_blur": "Optical side blur",
+                "side_blur_desc": "Strength of the GPU multi-tap blur applied to receding covers",
+                "side_dim": "Side cover dimming",
+                "side_dim_desc": "Luminance falloff applied to opaque neighboring covers"
+            },
+            "interface": {
+                "auto_dim_hud": "Auto-dim top HUD",
+                "auto_dim_hud_desc": "Gently soften top controls after a few seconds of pointer inactivity",
+                "show_scrubber": "Show bottom scrubber",
+                "show_scrubber_desc": "Display the quick-jump scrubber bar with dynamic A–Z / year marker",
+                "show_now_playing": "Show Now Playing pill",
+                "show_now_playing_desc": "Display the floating glassmorphism player and volume control bar",
+                "default_sort": "Default album sort",
+                "default_sort_desc": "Initial library ordering when opening Cover Flow",
+                "language": "Language",
+                "language_desc": "Interface language override or automatic browser detection",
+                "language_auto": "Auto"
+            },
+            "toasts": {
+                "reset_done": "Settings restored to defaults",
+                "demo_enabled": "Switched to Demo Library"
+            }
+        }
+    }
 }

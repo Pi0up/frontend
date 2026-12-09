@@ -1,0 +1,250 @@
+/**
+ * GLSL shaders for the WebGL 3D Vinyl & Compact Disc meshes and their synchronized floor reflection.
+ */
+
+export const DISC_VERTEX_SHADER = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const SHARED_DISC_EVAL = `
+  vec2 rotatePoint(vec2 p, float angle) {
+    float c = cos(angle);
+    float s = sin(angle);
+    return vec2(p.x * c + p.y * s, -p.x * s + p.y * c);
+  }
+
+  vec4 sampleAngularBlur(sampler2D tex, vec2 p, float baseAngle, float spinBlur) {
+    if (spinBlur < 0.02) {
+      return texture2D(tex, clamp(rotatePoint(p, baseAngle) + 0.5, 0.002, 0.998));
+    }
+    float arc = spinBlur * 0.42;
+    vec4 acc = texture2D(tex, clamp(rotatePoint(p, baseAngle) + 0.5, 0.002, 0.998)) * 0.28;
+    acc += texture2D(tex, clamp(rotatePoint(p, baseAngle + arc * 0.45) + 0.5, 0.002, 0.998)) * 0.20;
+    acc += texture2D(tex, clamp(rotatePoint(p, baseAngle - arc * 0.45) + 0.5, 0.002, 0.998)) * 0.20;
+    acc += texture2D(tex, clamp(rotatePoint(p, baseAngle + arc) + 0.5, 0.002, 0.998)) * 0.16;
+    acc += texture2D(tex, clamp(rotatePoint(p, baseAngle - arc) + 0.5, 0.002, 0.998)) * 0.16;
+    return acc;
+  }
+
+  vec4 evaluateDisc(
+    vec2 uv,
+    float mode,
+    float rotation,
+    float hasDiscArt,
+    vec3 rimColor,
+    vec3 discColor,
+    float realism,
+    float spinBlur
+  ) {
+    vec2 p = uv - 0.5;
+    float r = length(p);
+    float outerMask = 1.0 - smoothstep(0.490, 0.500, r);
+    if (outerMask <= 0.001) {
+      return vec4(0.0);
+    }
+
+    float worldAngle = atan(p.y, p.x);
+
+    if (mode < 0.5) {
+      // === PHOTOREALISTIC 12" VINYL RECORD ===
+      vec2 wobble = vec2(cos(rotation), sin(rotation)) * (0.0020 * realism);
+      vec2 grooveP = p + wobble;
+      float gr = length(grooveP);
+      vec2 rotP = rotatePoint(grooveP, rotation);
+
+      float holeMask = smoothstep(0.016, 0.021, r);
+      float labelRadius = 0.168;
+      float labelMask = 1.0 - smoothstep(labelRadius - 0.003, labelRadius + 0.003, gr);
+
+      float grooveZone =
+        smoothstep(0.218, 0.226, gr) * (1.0 - smoothstep(0.476, 0.483, gr));
+
+      float gap1 = smoothstep(0.0042, 0.0008, abs(gr - 0.282));
+      float gap2 = smoothstep(0.0038, 0.0008, abs(gr - 0.348));
+      float gap3 = smoothstep(0.0040, 0.0008, abs(gr - 0.416));
+      float trackGap = max(gap1, max(gap2, gap3));
+
+      float microA = sin(gr * 1380.0) * 0.5 + 0.5;
+      float microB = sin(gr * 2180.0 + 1.3) * 0.5 + 0.5;
+      float microC = sin(gr * 790.0 + 2.1) * 0.5 + 0.5;
+      float passageDynamics =
+        0.52 +
+        0.26 * sin(gr * 68.0 + 0.4) +
+        0.14 * sin(gr * 173.0 + 1.9) +
+        0.08 * cos(gr * 310.0);
+
+      float microTexture = (microA * 0.52 + microB * 0.30 + microC * 0.18) * passageDynamics;
+      float etchedGrooves = grooveZone * (1.0 - trackGap * 0.92) * microTexture;
+
+      float deadWaxZone = smoothstep(labelRadius + 0.006, labelRadius + 0.012, gr) * (1.0 - smoothstep(0.214, 0.222, gr));
+      float spiralDist = abs(fract((gr - labelRadius) * 28.0 + (worldAngle + rotation) / 6.2831853) - 0.5);
+      float runoutTrace = deadWaxZone * smoothstep(0.045, 0.0, spiralDist) * 0.14;
+
+      float shimmer =
+        1.0 +
+        realism * (0.12 * sin(rotation * 2.0 + gr * 46.0) + 0.06 * cos(rotation * 3.0 - worldAngle * 2.0));
+      float bowtieBroad = pow(abs(sin(worldAngle * 2.0 - 0.78)), 5.0) * shimmer;
+      float bowtieCore = pow(abs(sin(worldAngle * 2.0 - 0.78)), 18.0) * shimmer;
+      float bowtieCounter = pow(abs(sin(worldAngle * 2.0 + 0.72)), 14.0);
+
+      float radialSheenWeight = 0.22 + 0.78 * etchedGrooves;
+      float specularHighlight =
+        (bowtieBroad * 0.15 + bowtieCore * 0.24 + bowtieCounter * 0.07) *
+        (grooveZone * radialSheenWeight + deadWaxZone * 0.14 + trackGap * grooveZone * 0.10);
+
+      float outerBead = smoothstep(0.480, 0.491, r) * (1.0 - smoothstep(0.492, 0.498, r));
+      float outerRimGlint = outerBead * (0.14 + 0.22 * bowtieBroad);
+
+      vec3 vinylColor = vec3(0.018, 0.020, 0.025);
+      vinylColor += vec3(0.022, 0.024, 0.029) * etchedGrooves;
+      vinylColor += vec3(0.012) * runoutTrace;
+      vinylColor += vec3(0.92, 0.95, 1.0) * specularHighlight;
+      vinylColor += rimColor * (bowtieBroad * (0.08 + 0.14 * etchedGrooves) + outerRimGlint * 0.55);
+      vinylColor += vec3(0.85, 0.90, 1.0) * outerRimGlint;
+
+      vec2 labelUv = clamp(rotP * 2.60 + 0.5, 0.01, 0.99);
+      vec3 labelSample = hasDiscArt > 0.5
+        ? texture2D(uDiscArtMap, clamp(rotP * 2.40 + 0.5, 0.01, 0.99)).rgb
+        : texture2D(uLabelMap, labelUv).rgb;
+      float pressRing = smoothstep(0.0035, 0.0, abs(gr - 0.060)) * 0.12;
+      float spindleShadow = (1.0 - smoothstep(0.021, 0.032, r)) * 0.22;
+      float labelEdgeShadow = smoothstep(labelRadius - 0.010, labelRadius, gr) * 0.26;
+      vec3 labelColor = labelSample * 0.90 + vec3(pressRing) - vec3(labelEdgeShadow + spindleShadow);
+
+      vec3 finalRgb = mix(vinylColor, labelColor, labelMask);
+      return vec4(finalRgb, outerMask * holeMask);
+    }
+
+    // === COMPACT DISC ===
+    float holeMask = smoothstep(0.066, 0.074, r);
+    float innerClampRing = 1.0 - smoothstep(0.142, 0.152, r);
+    float mirrorBand = smoothstep(0.145, 0.154, r) * (1.0 - smoothstep(0.162, 0.172, r));
+
+    float prismPhase = worldAngle * 3.0 + r * 8.0 + sin(rotation * 0.8) * 0.45 * realism;
+    float prismLobe = pow(abs(sin(worldAngle * 2.0 - 0.72 + sin(rotation * 0.6) * 0.08 * realism)), 5.0);
+    float prismSecondary = pow(abs(sin(worldAngle * 2.0 + 0.85)), 9.0);
+    vec3 rainbow = 0.55 + 0.45 * cos(prismPhase + vec3(0.0, 2.094, 4.188));
+    float outerEdge = smoothstep(0.482, 0.495, r);
+
+    vec3 clampColor = vec3(0.42, 0.45, 0.52) + rainbow * prismLobe * (0.22 + 0.14 * realism);
+    float clampAlpha = 0.48;
+
+    vec3 surfaceColor;
+    float surfaceAlpha = 1.0;
+
+    if (hasDiscArt > 0.5) {
+      vec4 art = sampleAngularBlur(uDiscArtMap, p, rotation, spinBlur);
+      vec3 metallicBase = vec3(0.68, 0.71, 0.76) + rainbow * prismLobe * (0.30 + 0.18 * realism);
+      surfaceColor = mix(metallicBase, art.rgb, art.a);
+      surfaceColor += (rainbow * prismLobe * (0.14 + 0.14 * realism) + vec3(0.12) * prismSecondary);
+      surfaceColor += vec3(0.24) * outerEdge + vec3(0.32) * mirrorBand;
+    } else {
+      // Solid-color satin silkscreened Compact Disc tinted from the album cover
+      float printZone = smoothstep(0.168, 0.176, r) * (1.0 - smoothstep(0.478, 0.486, r));
+      float innerPrintEdge = smoothstep(0.0035, 0.0, abs(r - 0.174)) * 0.14;
+      float outerPrintEdge = smoothstep(0.0035, 0.0, abs(r - 0.480)) * 0.10;
+
+      float satinBroad = pow(
+        abs(sin(worldAngle * 2.0 - 0.72 + sin(rotation * 0.5) * 0.04 * realism)),
+        4.0
+      );
+      float satinCore = pow(abs(sin(worldAngle * 2.0 - 0.72)), 14.0);
+      float rotSatinGlint =
+        (0.5 + 0.5 * sin((worldAngle + rotation) * 3.0)) *
+        (0.024 + 0.02 * realism) *
+        (1.0 - spinBlur * 0.7);
+
+      vec3 bareRimMetal =
+        vec3(0.68, 0.71, 0.76) +
+        rainbow * prismLobe * (0.24 + 0.12 * realism) +
+        vec3(0.24) * outerEdge +
+        vec3(0.32) * mirrorBand;
+
+      vec3 printedSolid = discColor * (0.94 + rotSatinGlint);
+      printedSolid +=
+        vec3(0.95, 0.97, 1.0) * (satinBroad * 0.09 + satinCore * 0.11 + prismSecondary * 0.04);
+      printedSolid += rimColor * (0.05 + satinBroad * 0.06);
+      printedSolid += vec3(innerPrintEdge + outerPrintEdge);
+
+      surfaceColor = mix(bareRimMetal, printedSolid, printZone);
+    }
+
+    vec3 finalRgb = mix(surfaceColor, clampColor, innerClampRing);
+    float finalAlpha = mix(surfaceAlpha, clampAlpha, innerClampRing) * outerMask * holeMask;
+    return vec4(finalRgb, finalAlpha);
+  }
+`;
+
+export const DISC_FRAGMENT_SHADER = `
+  uniform sampler2D uLabelMap;
+  uniform sampler2D uDiscArtMap;
+  uniform float uHasDiscArt;
+  uniform float uMode;
+  uniform float uRotation;
+  uniform vec3 uRimColor;
+  uniform vec3 uDiscColor;
+  uniform float uAlpha;
+  uniform float uRealism;
+  uniform float uSpinBlur;
+  varying vec2 vUv;
+
+  ${SHARED_DISC_EVAL}
+
+  void main() {
+    vec4 disc = evaluateDisc(vUv, uMode, uRotation, uHasDiscArt, uRimColor, uDiscColor, uRealism, uSpinBlur);
+    float alpha = disc.a * uAlpha;
+    if (alpha <= 0.005) discard;
+    gl_FragColor = vec4(disc.rgb, alpha);
+  }
+`;
+
+export const DISC_REFLECTION_FRAGMENT_SHADER = `
+  uniform sampler2D uLabelMap;
+  uniform sampler2D uDiscArtMap;
+  uniform float uHasDiscArt;
+  uniform float uMode;
+  uniform float uRotation;
+  uniform vec3 uRimColor;
+  uniform vec3 uDiscColor;
+  uniform float uOpacity;
+  uniform float uRealism;
+  uniform float uSpinBlur;
+  uniform float uClipLeftUv;
+  varying vec2 vUv;
+
+  ${SHARED_DISC_EVAL}
+
+  void main() {
+    float sleeveOccMask = smoothstep(uClipLeftUv - 0.003, uClipLeftUv + 0.003, vUv.x);
+    if (sleeveOccMask <= 0.004) discard;
+
+    vec2 mirrorUv = vec2(vUv.x, (1.0 - vUv.y) * 0.6699 - 0.0263);
+
+    float rBlur = 0.013 + (1.0 - vUv.y) * 0.014;
+    float d = rBlur * 0.7071;
+
+    vec4 s0 = evaluateDisc(mirrorUv, uMode, uRotation, uHasDiscArt, uRimColor, uDiscColor, uRealism, uSpinBlur);
+    vec4 s1 = evaluateDisc(mirrorUv + vec2(d, d), uMode, uRotation, uHasDiscArt, uRimColor, uDiscColor, uRealism, uSpinBlur);
+    vec4 s2 = evaluateDisc(mirrorUv + vec2(-d, d), uMode, uRotation, uHasDiscArt, uRimColor, uDiscColor, uRealism, uSpinBlur);
+    vec4 s3 = evaluateDisc(mirrorUv + vec2(d, -d), uMode, uRotation, uHasDiscArt, uRimColor, uDiscColor, uRealism, uSpinBlur);
+    vec4 s4 = evaluateDisc(mirrorUv + vec2(-d, -d), uMode, uRotation, uHasDiscArt, uRimColor, uDiscColor, uRealism, uSpinBlur);
+
+    vec3 premulRgb =
+      s0.rgb * s0.a * 0.36 +
+      (s1.rgb * s1.a + s2.rgb * s2.a + s3.rgb * s3.a + s4.rgb * s4.a) * 0.16;
+    float blurredAlpha = s0.a * 0.36 + (s1.a + s2.a + s3.a + s4.a) * 0.16;
+    if (blurredAlpha <= 0.004) discard;
+    vec3 discRgb = premulRgb / blurredAlpha;
+
+    float fade = pow(clamp(vUv.y, 0.0, 1.0), 1.65);
+    float lightEnergy = max(discRgb.r, max(discRgb.g, discRgb.b));
+    float shadowlessMask = smoothstep(0.015, 0.12, lightEnergy);
+    float alpha = blurredAlpha * sleeveOccMask * fade * uOpacity * shadowlessMask;
+    if (alpha <= 0.003) discard;
+    gl_FragColor = vec4(discRgb * 0.72, alpha);
+  }
+`;

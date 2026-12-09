@@ -19,6 +19,7 @@
     :total="total"
     :show-album-type-filter="true"
     :show-provider-filter="true"
+    :extra-menu-items="extraMenuItems"
   >
     <template #empty>
       <LibraryEmptyState :media-type="MediaType.ALBUM" />
@@ -29,6 +30,7 @@
 <script setup lang="ts">
 import ItemsListing, { LoadDataParams } from "@/components/ItemsListing.vue";
 import LibraryEmptyState from "@/components/LibraryEmptyState.vue";
+import type { ToolBarMenuItem } from "@/components/Toolbar.vue";
 import { onLibrarySyncCompleted } from "@/composables/useLibrarySync";
 import { useListingTotal } from "@/composables/useListingTotal";
 import api from "@/plugins/api";
@@ -39,16 +41,34 @@ import {
   MediaType,
 } from "@/plugins/api/interfaces";
 import { store } from "@/plugins/store";
-import { Disc3 } from "@lucide/vue";
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { Disc3, GalleryHorizontal } from "@lucide/vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
 
 defineOptions({
   name: "Albums",
 });
 
+const router = useRouter();
 const updateAvailable = ref<boolean>(false);
 const { total, setTotal, loadTotal } = useListingTotal(
   store.libraryAlbumsCount,
+);
+
+const extraMenuItems = computed<ToolBarMenuItem[]>(() =>
+  store.enabledPlugins.has("cover_flow")
+    ? [
+        {
+          label: "coverflow.open_cover_flow",
+          labelArgs: [],
+          action: () => {
+            void router.push({ name: "cover-flow" });
+          },
+          icon: GalleryHorizontal,
+          overflowAllowed: false,
+        },
+      ]
+    : [],
 );
 
 onMounted(() => {

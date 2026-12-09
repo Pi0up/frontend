@@ -13,6 +13,7 @@ import {
   Disc3,
   Droplet,
   Folder,
+  GalleryHorizontal,
   ListMusic,
   MicVocal,
   Music2,
@@ -221,6 +222,15 @@ const MENU_ITEM_REGISTRY: MenuItemDefinition[] = [
     isLibraryNode: false,
     group: "plugins",
     available: () => store.enabledPlugins.has("milkdrop_visualizer"),
+  },
+  {
+    id: "cover_flow",
+    label: "coverflow.title",
+    icon: GalleryHorizontal,
+    path: "/cover-flow",
+    isLibraryNode: false,
+    group: "plugins",
+    available: () => store.enabledPlugins.has("cover_flow"),
   },
   {
     id: "settings",

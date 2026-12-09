@@ -159,6 +159,67 @@ export const routes: RouteRecordRaw[] = [
       },
     ],
   },
+  // Immersive WebGL 3D Cover Flow plugin route; top-level like /party so it renders frameless without nav/player chrome.
+  {
+    path: "/cover-flow",
+    component: () => import("@/layouts/default/Default.vue"),
+    children: [
+      {
+        path: "",
+        name: "cover-flow",
+        component: () =>
+          import(
+            /* webpackChunkName: "cover-flow" */ "@/views/CoverFlowView.vue"
+          ),
+        beforeEnter: async () => {
+          if (api.state.value !== ConnectionState.INITIALIZED) {
+            await new Promise<void>((resolve) => {
+              const unwatch = watch(
+                () => api.state.value,
+                (newState) => {
+                  if (newState === ConnectionState.INITIALIZED) {
+                    unwatch();
+                    resolve();
+                  }
+                },
+                { immediate: true },
+              );
+            });
+          }
+          if (!store.enabledPlugins.has("cover_flow")) {
+            return { name: "discover" };
+          }
+        },
+      },
+      {
+        path: "settings",
+        name: "cover-flow-settings",
+        component: () =>
+          import(
+            /* webpackChunkName: "cover-flow" */ "@/views/CoverFlowSettingsView.vue"
+          ),
+        beforeEnter: async () => {
+          if (api.state.value !== ConnectionState.INITIALIZED) {
+            await new Promise<void>((resolve) => {
+              const unwatch = watch(
+                () => api.state.value,
+                (newState) => {
+                  if (newState === ConnectionState.INITIALIZED) {
+                    unwatch();
+                    resolve();
+                  }
+                },
+                { immediate: true },
+              );
+            });
+          }
+          if (!store.enabledPlugins.has("cover_flow")) {
+            return { name: "discover" };
+          }
+        },
+      },
+    ],
+  },
   // Viewer-only Music Quiz kiosk route; top-level like /now-playing so it renders without nav/player chrome, and unlike /music-quiz it needs no host scope.
   {
     path: "/music-quiz/dashboard",
